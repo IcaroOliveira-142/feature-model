@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature_model name="RedeSocial_SPLOT">
+<meta>
+    <data name="description">Modelo completo da rede social: publicações, interações, perfil, privacidade/segurança e marketing/marketplace.</data>
+    <data name="version">1.2</data>
+</meta>
+<feature_tree>
+:r RedeSocial_SPLOT (root)
+	:m Publicacoes (publicacoes)
+		:m Criar_Publicacao (criar_publicacao)
+		:m Excluir_Publicacao (excluir_publicacao)
+		:m Editar_Publicacao (editar_publicacao)
+		:o Reels (reels)
+		:o Destaques (destaques)
+		:o Publicacao_Colaborativa (publicacao_colaborativa)
+		:o Melhores_Amigos (melhores_amigos)
+	:m Interacoes (interacoes)
+		:m Curtir (curtir)
+		:m Comentar (comentar)
+		:m Compartilhar_Publicacao (compartilhar_publicacao)
+		:o Enquetes (enquetes)
+		:o Reacoes_com_Emojis (reacoes_emojis)
+		:o Mensagens_de_Audio (mensagens_audio)
+		:o Transmissoes_ao_Vivo (transmissoes_vivo)
+	:m Perfil (perfil)
+		:m Visualizar_Perfil (visualizar_perfil)
+		:m Editar_Perfil (editar_perfil)
+		:m Foto_de_Perfil (foto_perfil)
+		:o Tema_Escuro (tema_escuro)
+		:o Fixar_Publicacoes (fixar_publicacoes)
+		:o Link_na_Bio (link_bio)
+	:m Privacidade_Seguranca (privacidade_seguranca)
+		:m Bloquear_Usuario (bloquear_usuario)
+		:m Denunciar_Conteudo (denunciar_conteudo)
+		:o Autenticacao_em_Duas_Etapas (autenticacao_2fa)
+		:o Restringir_Usuario (restringir_usuario)
+		:o Gerenciar_Sessoes (gerenciar_sessoes)
+			:m Visualizar_Dispositivos_Conectados (visualizar_dispositivos)
+			:m Encerrar_Sessoes (encerrar_sessoes)
+	:m Marketing_Marketplace (marketing_marketplace)
+		:m Vendas (vendas)
+			:m Cadastrar_Produto (cadastrar_produto)
+			:m Gerenciar_Estoque (gerenciar_estoque)
+			:m Gerenciar_Pedidos (gerenciar_pedidos)
+			:m Catalogo_de_Produtos (catalogo_produtos)
+			:o Carrinho_de_Compras (carrinho_compras)
+			:o Checkout (checkout)
+			:o Cupons_de_Desconto (cupons_desconto)
+			:o Frete_e_Entrega (frete_entrega)
+			:o Pagamentos_Seguros (pagamentos_seguros)
+		:m Divulgacao (divulgacao)
+			:m Divulgacao_de_Produtos (divulgacao_produtos)
+			:o Anuncios_Patrocinados (anuncios_patrocinados)
+			:o Segmentacao_de_Publico (segmentacao_publico)
+			:o Lives_de_Vendas (lives_vendas)
+			:o Link_de_Afiliado (link_afiliado)
+			:o Metricas_e_Relatorios (metricas_relatorios)
+			:o Programa_de_Fidelidade (programa_fidelidade)
+		:m Reputacao (reputacao)
+			:m Avaliacao_de_Produtos (avaliacao_produtos)
+			:m Denunciar_Produto (denunciar_produto)
+		:o Perfil_de_Vendedor (perfil_vendedor)
+</feature_tree>
+<constraints>
+// ===== Dependências internas: Publicações =====
+excluir_publicacao REQUIRES criar_publicacao
+editar_publicacao REQUIRES criar_publicacao
+reels REQUIRES criar_publicacao
+destaques REQUIRES criar_publicacao
+destaques REQUIRES visualizar_perfil
+publicacao_colaborativa REQUIRES criar_publicacao
+melhores_amigos REQUIRES criar_publicacao
+melhores_amigos REQUIRES visualizar_perfil
+
+// ===== Dependências internas: Interações =====
+curtir REQUIRES criar_publicacao
+comentar REQUIRES criar_publicacao
+compartilhar_publicacao REQUIRES criar_publicacao
+compartilhar_publicacao REQUIRES visualizar_perfil
+enquetes REQUIRES criar_publicacao
+reacoes_emojis REQUIRES curtir
+mensagens_audio REQUIRES comentar
+transmissoes_vivo REQUIRES criar_publicacao
+transmissoes_vivo REQUIRES curtir
+transmissoes_vivo REQUIRES comentar
+
+// ===== Dependências internas: Perfil =====
+editar_perfil REQUIRES visualizar_perfil
+foto_perfil REQUIRES editar_perfil
+tema_escuro REQUIRES visualizar_perfil
+fixar_publicacoes REQUIRES visualizar_perfil
+fixar_publicacoes REQUIRES criar_publicacao
+link_bio REQUIRES editar_perfil
+
+// ===== Dependências internas: Privacidade/Segurança =====
+bloquear_usuario REQUIRES visualizar_perfil
+denunciar_conteudo REQUIRES visualizar_perfil
+restringir_usuario REQUIRES bloquear_usuario
+gerenciar_sessoes REQUIRES autenticacao_2fa
+encerrar_sessoes REQUIRES visualizar_dispositivos
+
+// ===== Dependências internas: Marketing/Marketplace =====
+gerenciar_estoque REQUIRES cadastrar_produto
+gerenciar_pedidos REQUIRES cadastrar_produto
+gerenciar_pedidos REQUIRES pagamentos_seguros
+catalogo_produtos REQUIRES cadastrar_produto
+catalogo_produtos REQUIRES visualizar_perfil
+carrinho_compras REQUIRES catalogo_produtos
+checkout REQUIRES carrinho_compras
+checkout REQUIRES pagamentos_seguros
+cupons_desconto REQUIRES gerenciar_pedidos
+frete_entrega REQUIRES gerenciar_pedidos
+divulgacao_produtos REQUIRES cadastrar_produto
+divulgacao_produtos REQUIRES criar_publicacao
+divulgacao_produtos REQUIRES compartilhar_publicacao
+anuncios_patrocinados REQUIRES divulgacao_produtos
+segmentacao_publico REQUIRES anuncios_patrocinados
+lives_vendas REQUIRES transmissoes_vivo
+lives_vendas REQUIRES catalogo_produtos
+link_afiliado REQUIRES divulgacao_produtos
+metricas_relatorios REQUIRES divulgacao_produtos
+programa_fidelidade REQUIRES gerenciar_pedidos
+avaliacao_produtos REQUIRES gerenciar_pedidos
+avaliacao_produtos REQUIRES curtir
+avaliacao_produtos REQUIRES comentar
+denunciar_produto REQUIRES denunciar_conteudo
+denunciar_produto REQUIRES catalogo_produtos
+perfil_vendedor REQUIRES visualizar_perfil
+perfil_vendedor REQUIRES catalogo_produtos
+pagamentos_seguros REQUIRES checkout
+
+// ===== Ligações cruzadas adicionais (opcionais → dependem do núcleo) =====
+anuncios_patrocinados REQUIRES criar_publicacao
+link_afiliado REQUIRES link_bio
+</constraints>
+</feature_model>
